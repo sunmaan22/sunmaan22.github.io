@@ -8,7 +8,7 @@
   const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
   const viewport = window.matchMedia('(min-height: 430px)');
   const toggle = story.querySelector('.vehicle-motion-toggle');
-  let motionEnabled = false;
+  let motionEnabled = new URLSearchParams(window.location.search).get('motion') === '1';
   const canAnimate = () => viewport.matches && (motion.matches || motionEnabled);
 
   story.addEventListener('vehicle-renderer', ({ detail: { render } }) => {
@@ -47,6 +47,7 @@
       story.classList.toggle('vehicle-pinned', canAnimate());
       toggle.hidden = motion.matches || !viewport.matches;
       toggle.setAttribute('aria-pressed', String(motionEnabled));
+      toggle.textContent = motionEnabled ? '분해 모션 끄기' : '스크롤 분해 시작 ↓';
       stage.dataset.step = '0';
       if (!canAnimate()) panels.forEach(panel => { panel.hidden = false; });
       step = -1;
