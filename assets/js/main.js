@@ -19,6 +19,8 @@
 
   /* ---- scroll progress bar + nav solidify on scroll ---- */
   var progressBar = document.getElementById('scrollProgress');
+  var nativeProgress = window.CSS && CSS.supports('animation-timeline: scroll(root block)');
+  if (nativeProgress || reduced) progressBar = null;
   var navEl = document.querySelector('nav');
   function updateProgress(){
     var h = document.documentElement;
@@ -32,23 +34,11 @@
     }
   }
 
-  /* ---- hero parallax fade (skipped if reduced-motion, or no .hero on page) ---- */
-  var heroInner = document.querySelector('.hero-inner');
-  var heroEl = document.querySelector('.hero');
-  function updateParallax(){
-    if(reduced || !heroEl || !heroInner) return;
-    var heroH = heroEl.offsetHeight;
-    var p = Math.min(window.scrollY / heroH, 1);
-    heroInner.style.opacity = String(1 - p * 1.15);
-    heroInner.style.transform = 'translateY(' + (p * 46) + 'px) scale(' + (1 - p * 0.06) + ')';
-  }
-
   var ticking = false;
   function onScroll(){
     if(!ticking){
       window.requestAnimationFrame(function(){
         updateProgress();
-        updateParallax();
         ticking = false;
       });
       ticking = true;
@@ -56,7 +46,6 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   updateProgress();
-  updateParallax();
 
   /* ---- scrollspy: highlight current in-page section in nav (home page only) ---- */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
@@ -80,7 +69,7 @@
 
   /* ---- cursor spotlight glow on cards ---- */
   if(!reduced){
-    var glowEls = document.querySelectorAll('.tech-card, .stack-cell, .project-card');
+    var glowEls = document.querySelectorAll('.stack-cell');
     glowEls.forEach(function(el){
       el.addEventListener('mousemove', function(e){
         var rect = el.getBoundingClientRect();
@@ -88,29 +77,6 @@
         var y = ((e.clientY - rect.top) / rect.height) * 100;
         el.style.setProperty('--mx', x + '%');
         el.style.setProperty('--my', y + '%');
-      });
-    });
-  }
-
-  /* ---- 3D tilt on tech-cards only ---- */
-  if(!reduced){
-    var tiltEls = document.querySelectorAll('.tech-card');
-    tiltEls.forEach(function(el){
-      el.addEventListener('mouseenter', function(){
-        el.classList.add('tilting');
-      });
-      el.addEventListener('mousemove', function(e){
-        var rect = el.getBoundingClientRect();
-        var px = (e.clientX - rect.left) / rect.width;
-        var py = (e.clientY - rect.top) / rect.height;
-        var maxTilt = 7;
-        var rotateY = (px - 0.5) * maxTilt;
-        var rotateX = (0.5 - py) * maxTilt;
-        el.style.transform = 'perspective(700px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) translateY(-4px) scale(1.015)';
-      });
-      el.addEventListener('mouseleave', function(){
-        el.classList.remove('tilting');
-        el.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1)';
       });
     });
   }

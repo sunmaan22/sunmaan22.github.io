@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>안내 보조 로봇 BADUK — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -26,6 +26,12 @@
   <a href="../index.html" class="back-link"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>포트폴리오로 돌아가기</a>
   <h1>시각장애인을 위한 안내 보조 로봇 — BADUK</h1>
   <div class="role">HW 설계·제작 / 인지·판단 / 음성 인터페이스 · 팀 프로젝트 (2인)</div>
+  <div class="project-art baduk-art" aria-hidden="true">
+    <span class="art-caption">BADUK · 시스템 구성</span>
+    <div class="signal-path"><span>Raspberry Pi</span><span>STM32</span></div>
+    <span class="art-name">BADUK</span>
+    <span class="art-foot">ROS SERIAL <span>10 ms</span></span>
+  </div>
 </section>
 
 <section class="project">
@@ -123,28 +129,32 @@ flowchart LR
 
 <footer>© PORTFOLIO — PERCEPTION / PLANNING / CONTROL LOG</footer>
 
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 <script>
-mermaid.initialize({
-  startOnLoad: true,
-  theme: 'base',
-  themeVariables: {
-    background: '#101318',
-    primaryColor: '#161b22',
-    primaryTextColor: '#f5f6f7',
-    primaryBorderColor: '#14c7ae',
-    secondaryColor: '#161b22',
-    tertiaryColor: '#0a0c0f',
-    lineColor: '#14c7ae',
-    textColor: '#f5f6f7',
-    mainBkg: '#161b22',
-    clusterBkg: '#0a0c0f',
-    clusterBorder: '#2a3038',
-    edgeLabelBackground: '#101318',
-    fontFamily: "'Pretendard Variable','Pretendard',-apple-system,sans-serif",
-    fontSize: '13.5px'
-  },
-  flowchart: { curve: 'basis', padding: 16, htmlLabels: true }
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.mermaid) return;
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+      background: '#101318',
+      primaryColor: '#161b22',
+      primaryTextColor: '#f5f6f7',
+      primaryBorderColor: '#14c7ae',
+      secondaryColor: '#161b22',
+      tertiaryColor: '#0a0c0f',
+      lineColor: '#14c7ae',
+      textColor: '#f5f6f7',
+      mainBkg: '#161b22',
+      clusterBkg: '#0a0c0f',
+      clusterBorder: '#2a3038',
+      edgeLabelBackground: '#101318',
+      fontFamily: "'Pretendard Variable','Pretendard',-apple-system,sans-serif",
+      fontSize: '13.5px'
+    },
+    flowchart: { curve: 'basis', padding: 16, htmlLabels: true }
+
+  });
 });
 </script>
 <script src="../assets/js/main.js"></script>

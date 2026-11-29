@@ -5,109 +5,119 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portfolio — Perception · Planning · Control</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="home">
 
 <div class="scroll-progress" id="scrollProgress"></div>
 
 <nav>
-  <a href="#hero" class="tag"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>NAV</a>
-  <a href="#stack">스택</a>
-  <a href="projects/guide-robot.html">안내로봇</a>
-  <a href="projects/capstone2.html">디지털트윈</a>
-  <a href="projects/xycar.html">사이카</a>
-  <a href="projects/autonomous-driving.html">자율주행</a>
+  <a href="#hero" class="tag">PORTFOLIO</a>
+  <a href="#projects">프로젝트</a>
+  <a href="#stack">기술 스택</a>
+  <a href="#contact">연락처</a>
 </nav>
 
-<section class="hero" id="hero">
-  <div class="radar"></div>
+<header class="hero" id="hero">
   <div class="hero-inner">
-    <div class="eyebrow"><span class="dot"></span>PERCEPTION · PLANNING · CONTROL</div>
-    <h1>
-      <span class="line"><span>센서를 읽고,</span></span>
-      <span class="line"><span class="muted-line">판단을 설계하고,</span></span>
-      <span class="line"><span>차체를 움직인다.</span></span>
-    </h1>
-    <p class="sub">자율주행 스케일카부터 안내 보조 로봇, 엣지 AI 기반 산업 안전 모니터링까지 — 인지·판단·제어 전 영역을 하드웨어부터 소프트웨어까지 직접 구현한 프로젝트 기록.</p>
+    <p class="hero-kicker">ROBOTICS &amp; AUTONOMOUS SYSTEMS</p>
+    <h1>센서를 읽고,<br>판단을 설계하고,<br>차체를 움직인다.</h1>
+    <p class="sub">자율주행 스케일카부터 안내 보조 로봇, 엣지 AI 기반 산업 안전 모니터링까지. 인지·판단·제어 전 영역을 하드웨어부터 소프트웨어까지 직접 구현했습니다.</p>
+    <a class="hero-link" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>
   </div>
-  <div class="scroll-cue"><span>SCROLL</span><span class="line"></span></div>
+  <a class="hero-feature" href="projects/guide-robot.html" aria-label="안내 보조 로봇 BADUK 프로젝트 보기">
+    <div class="project-art baduk-art" aria-hidden="true">
+      <span class="art-caption">BADUK · 시스템 구성</span>
+      <div class="signal-path"><span>Raspberry Pi</span><span>STM32</span></div>
+      <span class="art-name">BADUK</span>
+      <span class="art-foot">ROS SERIAL <span>10 ms</span></span>
+    </div>
+  </a>
+</header>
+
+<section id="projects" aria-labelledby="projects-title">
+  <div class="projects-intro">
+    <h2 id="projects-title">프로젝트</h2>
+  </div>
+
+  <div class="project-grid">
+
+    <a class="project-card" href="projects/guide-robot.html">
+      <div class="project-art baduk-art" aria-hidden="true">
+        <span class="art-caption">BADUK · 시스템 구성</span>
+        <div class="signal-path"><span>Raspberry Pi</span><span>STM32</span></div>
+        <span class="art-name">BADUK</span>
+        <span class="art-foot">ROS SERIAL <span>10 ms</span></span>
+      </div>
+      <div class="card-heading">
+        <span class="project-tag mono">Guide Robot · 01</span>
+        <h3>시각장애인을 위한 안내 보조 로봇</h3>
+      </div>
+      <p>목줄과 조이스틱으로 자연스럽게 유도하는 안내로봇 BADUK. Raspberry Pi(인지·경로·음성)와 STM32(구동·조향·안전정지)가 rosserial로 연결된 이기종 실시간 제어 시스템.</p>
+      <div class="card-metrics-wrap">
+        <div class="card-metrics">
+          <div class="card-metric"><span class="num mono">0.956</span><span class="label">신호등 mAP</span></div>
+          <div class="card-metric"><span class="num mono">10ms</span><span class="label">STM32 제어 루프</span></div>
+        </div>
+      </div>
+      <span class="card-cta">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="project-card" href="projects/capstone2.html">
+      <div class="project-art fusion-art" aria-hidden="true">
+        <span class="art-caption">LiDAR · CCTV 융합 개념도</span>
+        <span class="fusion-camera"></span>
+        <span class="fusion-points"></span>
+        <span class="art-foot">SENSOR FUSION <span>3D → 2D</span></span>
+      </div>
+      <div class="card-heading">
+        <span class="project-tag">기업제안프로젝트 · 02</span>
+        <h3>LiDAR-CCTV 융합 디지털 트윈 안전 모니터링</h3>
+      </div>
+      <p>DeepX NPU 기반 YOLO로 작업자·PPE를 인식하고, LiDAR와 CCTV를 정합해 관제 좌표계로 통합한 뒤 MQTT로 실시간 대시보드에 전송하는 산업 안전 시스템. Personal Cam 웨어러블 서브프로젝트 포함.</p>
+      <div class="card-metrics-wrap">
+        <div class="card-metrics">
+          <div class="card-metric"><span class="num mono">0.1s</span><span class="label">엣지 실시간 탐지</span></div>
+          <div class="card-metric"><span class="num mono">3D›2D</span><span class="label">센서 퓨전 위치추정</span></div>
+        </div>
+      </div>
+      <span class="card-cta">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="project-card" href="projects/xycar.html">
+      <div class="card-heading">
+        <span class="project-tag mono">Kookmin SDV · Xycar · 03</span>
+        <h3>국민대 SDV 자율주행 경진대회</h3>
+      </div>
+      <p>GPS 없이 카메라·라이다만으로 차선 추종·라바콘 회피·전방 차량 추월·신호등 인식을 처리한 예선 주행 스택. 추월 로직 하드코딩과 본선 실패 회고 포함.</p>
+      <div class="card-metrics-wrap">
+        <div class="card-metrics">
+          <div class="card-metric"><span class="num mono">HSV+PID</span><span class="label">비전 차선 추종</span></div>
+          <div class="card-metric"><span class="num mono">YOLOv5n</span><span class="label">전방 차량 추월</span></div>
+        </div>
+      </div>
+      <span class="card-cta">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="project-card" href="projects/autonomous-driving.html">
+      <div class="card-heading">
+        <span class="project-tag">자율주행 인지·판단·제어 · 04</span>
+        <h3>3개 대회로 이어진 자율주행 발전기</h3>
+      </div>
+      <p>성남시 SHARK 대회부터 MORAI 시뮬레이터 기반 FMA 2024·2025까지, 시뮬레이션 환경에서 단계적으로 발전시킨 인지·계획·제어 스택.</p>
+      <div class="card-metrics-wrap">
+        <div class="card-metrics">
+          <div class="card-metric"><span class="num mono">Three</span><span class="label">SHARK · FMA24 · FMA25</span></div>
+          <div class="card-metric"><span class="num mono">Pipeline</span><span class="label">인지·계획·제어 풀스택</span></div>
+        </div>
+      </div>
+      <span class="card-cta">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+  </div>
 </section>
-
-<div class="marquee-wrap">
-  <div class="marquee-track">
-
-    <div class="tech-card">
-      <div class="tech-icon"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3.2"/></svg></div>
-      <div class="tech-copy"><span class="tech-title">YOLO Vision</span><span class="tech-sub">실시간 신호등·횡단보도 인식 · mAP 0.956</span></div>
-    </div>
-    <div class="tech-card">
-      <div class="tech-icon"><svg viewBox="0 0 24 24"><path d="M2 13h4l2-7 4 14 2-9 2 5h6"/></svg></div>
-      <div class="tech-copy"><span class="tech-title">10ms Control Loop</span><span class="tech-sub">라즈베리파이 › STM32 실시간 제어</span></div>
-    </div>
-    <div class="tech-card">
-      <div class="tech-icon"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
-      <div class="tech-copy"><span class="tech-title">0.1s Edge Inference</span><span class="tech-sub">온디바이스 실시간 영상 탐지</span></div>
-    </div>
-    <div class="tech-card">
-      <div class="tech-icon"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M6.9 7.4 10.5 16M17.1 7.4 13.5 16M7.2 6h9.6"/></svg></div>
-      <div class="tech-copy"><span class="tech-title">ROS · ROS2 · MQTT</span><span class="tech-sub">노드 간 실시간 통신</span></div>
-    </div>
-    <div class="tech-card">
-      <div class="tech-icon"><svg viewBox="0 0 24 24"><path d="M3 12h9"/><path d="m8 7 5 5-5 5"/><rect x="14" y="5" width="7" height="14" rx="1.4"/></svg></div>
-      <div class="tech-copy"><span class="tech-title">YOLO › ONNX</span><span class="tech-sub">임베디드 환경 모델 최적화</span></div>
-    </div>
-    <div class="tech-card">
-      <div class="tech-icon"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/><circle cx="12" cy="12" r="1.6"/></svg></div>
-      <div class="tech-copy"><span class="tech-title">DEEPX · Hailo NPU</span><span class="tech-sub">저전력 온디바이스 추론</span></div>
-    </div>
-    <div class="tech-card">
-      <div class="tech-icon"><svg viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 1 0-16"/><path d="M12 16a4 4 0 1 1 0-8"/><circle cx="12" cy="12" r=".9" fill="var(--accent)" stroke="none"/><path d="M12 4v2M20 12h-2"/></svg></div>
-      <div class="tech-copy"><span class="tech-title">LiDAR-Camera Calib</span><span class="tech-sub">이기종 센서 좌표 정합</span></div>
-    </div>
-    <div class="tech-card">
-      <div class="tech-icon"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.6"/><circle cx="19" cy="6" r="2.6"/><circle cx="19" cy="18" r="2.6"/><path d="M7.3 11 16.7 6.9M7.3 13 16.7 17.1"/></svg></div>
-      <div class="tech-copy"><span class="tech-title">FSM</span><span class="tech-sub">미션 상태 관리</span></div>
-    </div>
-
-    <!-- duplicate set for seamless loop -->
-    <div class="tech-card">
-      <div class="tech-icon"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3.2"/></svg></div>
-      <div class="tech-copy"><span class="tech-title">YOLO Vision</span><span class="tech-sub">실시간 신호등·횡단보도 인식 · mAP 0.956</span></div>
-    </div>
-    <div class="tech-card">
-      <div class="tech-icon"><svg viewBox="0 0 24 24"><path d="M2 13h4l2-7 4 14 2-9 2 5h6"/></svg></div>
-      <div class="tech-copy"><span class="tech-title">10ms Control Loop</span><span class="tech-sub">라즈베리파이 › STM32 실시간 제어</span></div>
-    </div>
-    <div class="tech-card">
-      <div class="tech-icon"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
-      <div class="tech-copy"><span class="tech-title">0.1s Edge Inference</span><span class="tech-sub">온디바이스 실시간 영상 탐지</span></div>
-    </div>
-    <div class="tech-card">
-      <div class="tech-icon"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M6.9 7.4 10.5 16M17.1 7.4 13.5 16M7.2 6h9.6"/></svg></div>
-      <div class="tech-copy"><span class="tech-title">ROS · ROS2 · MQTT</span><span class="tech-sub">노드 간 실시간 통신</span></div>
-    </div>
-    <div class="tech-card">
-      <div class="tech-icon"><svg viewBox="0 0 24 24"><path d="M3 12h9"/><path d="m8 7 5 5-5 5"/><rect x="14" y="5" width="7" height="14" rx="1.4"/></svg></div>
-      <div class="tech-copy"><span class="tech-title">YOLO › ONNX</span><span class="tech-sub">임베디드 환경 모델 최적화</span></div>
-    </div>
-    <div class="tech-card">
-      <div class="tech-icon"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/><circle cx="12" cy="12" r="1.6"/></svg></div>
-      <div class="tech-copy"><span class="tech-title">DEEPX · Hailo NPU</span><span class="tech-sub">저전력 온디바이스 추론</span></div>
-    </div>
-    <div class="tech-card">
-      <div class="tech-icon"><svg viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 1 0-16"/><path d="M12 16a4 4 0 1 1 0-8"/><circle cx="12" cy="12" r=".9" fill="var(--accent)" stroke="none"/><path d="M12 4v2M20 12h-2"/></svg></div>
-      <div class="tech-copy"><span class="tech-title">LiDAR-Camera Calib</span><span class="tech-sub">이기종 센서 좌표 정합</span></div>
-    </div>
-    <div class="tech-card">
-      <div class="tech-icon"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.6"/><circle cx="19" cy="6" r="2.6"/><circle cx="19" cy="18" r="2.6"/><path d="M7.3 11 16.7 6.9M7.3 13 16.7 17.1"/></svg></div>
-      <div class="tech-copy"><span class="tech-title">FSM</span><span class="tech-sub">미션 상태 관리</span></div>
-    </div>
-
-  </div>
-</div>
 
 <section class="stack" id="stack">
   <div class="section-head">
@@ -180,61 +190,7 @@
   </div>
 </section>
 
-<div class="projects-intro">
-  <div class="eyebrow reveal"><span class="dot"></span>PROJECTS</div>
-  <h2 class="mask"><span class="mask-inner">4개 프로젝트, 인지·판단·제어의 각기 다른 단면.</span></h2>
-</div>
-
-<div class="project-grid reveal-group">
-
-  <a class="project-card" href="projects/guide-robot.html">
-    <span class="project-tag mono">Guide Robot · 01</span>
-    <h3>시각장애인을 위한 안내 보조 로봇</h3>
-    <p>목줄과 조이스틱으로 자연스럽게 유도하는 안내로봇 BADUK. Raspberry Pi(인지·경로·음성)와 STM32(구동·조향·안전정지)가 rosserial로 연결된 이기종 실시간 제어 시스템.</p>
-    <div class="card-metrics">
-      <div class="card-metric"><span class="num mono">0.956</span><span class="label">신호등 mAP</span></div>
-      <div class="card-metric"><span class="num mono">10ms</span><span class="label">STM32 제어 루프</span></div>
-    </div>
-    <span class="card-cta">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </a>
-
-  <a class="project-card" href="projects/capstone2.html">
-    <span class="project-tag">기업제안프로젝트 · 02</span>
-    <h3>LiDAR-CCTV 융합 디지털 트윈 안전 모니터링</h3>
-    <p>DeepX NPU 기반 YOLO로 작업자·PPE를 인식하고, LiDAR와 CCTV를 정합해 관제 좌표계로 통합한 뒤 MQTT로 실시간 대시보드에 전송하는 산업 안전 시스템. Personal Cam 웨어러블 서브프로젝트 포함.</p>
-    <div class="card-metrics">
-      <div class="card-metric"><span class="num mono">0.1s</span><span class="label">엣지 실시간 탐지</span></div>
-      <div class="card-metric"><span class="num mono">3D›2D</span><span class="label">센서 퓨전 위치추정</span></div>
-    </div>
-    <span class="card-cta">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </a>
-
-  <a class="project-card" href="projects/xycar.html">
-    <span class="project-tag mono">Kookmin SDV · Xycar · 03</span>
-    <h3>국민대 SDV 자율주행 경진대회</h3>
-    <p>GPS 없이 카메라·라이다만으로 차선 추종·라바콘 회피·전방 차량 추월·신호등 인식을 처리한 예선 주행 스택. 추월 로직 하드코딩과 본선 실패 회고 포함.</p>
-    <div class="card-metrics">
-      <div class="card-metric"><span class="num mono">HSV+PID</span><span class="label">비전 차선 추종</span></div>
-      <div class="card-metric"><span class="num mono">YOLOv5n</span><span class="label">전방 차량 추월</span></div>
-    </div>
-    <span class="card-cta">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </a>
-
-  <a class="project-card" href="projects/autonomous-driving.html">
-    <span class="project-tag">자율주행 인지·판단·제어 · 04</span>
-    <h3>3개 대회로 이어진 자율주행 발전기</h3>
-    <p>성남시 SHARK 대회부터 MORAI 시뮬레이터 기반 FMA 2024·2025까지, 시뮬레이션 환경에서 단계적으로 발전시킨 인지·계획·제어 스택.</p>
-    <div class="card-metrics">
-      <div class="card-metric"><span class="num mono">Three</span><span class="label">SHARK · FMA24 · FMA25</span></div>
-      <div class="card-metric"><span class="num mono">Pipeline</span><span class="label">인지·계획·제어 풀스택</span></div>
-    </div>
-    <span class="card-cta">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </a>
-
-</div>
-
-<section class="closing">
-  <div class="eyebrow reveal"><span class="dot"></span>END OF LOG</div>
+<section class="closing" id="contact">
   <h2 class="mask"><span class="mask-inner">인지에서 제어까지, 끊기지 않는 파이프라인을 만듭니다.</span></h2>
   <p class="reveal">하드웨어 설계부터 임베디드 통신, 엣지 AI, 센서 퓨전, 판단 로직까지 — 자율주행과 로보틱스 시스템의 전 계층을 직접 구현한 경험을 바탕으로 다음 프로젝트를 준비하고 있습니다.</p>
 
