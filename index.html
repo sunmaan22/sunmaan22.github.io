@@ -6,6 +6,9 @@
 <title>자율주행 · 로보틱스 | sunmaan22</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/css/showcase.css">
+<link rel="stylesheet" href="assets/css/vehicle-story.css">
+<script defer src="assets/js/vehicle-story.js"></script>
+<script defer src="assets/js/vehicle-model.js"></script>
 <script defer src="assets/js/project-chapters.js"></script>
 <script defer src="assets/js/project-filters.js"></script>
 </head>
@@ -15,26 +18,83 @@
   <a class="showcase-name" href="#hero">sunmaan22<span aria-hidden="true">.</span></a>
   <div>
     <a href="#work">프로젝트</a>
-    <a href="#stack">기술 스택</a>
+    <a href="#hero">차량 분해</a>
     <a href="#contact">연락처</a>
   </div>
 </nav>
 <main id="content">
-  <header class="feature-hero" id="hero">
-  <div class="feature-copy">
-    <p class="feature-meta"><span></span>대표 프로젝트 <span class="feature-year">2024–2025</span></p>
-    <h1>자율주행<span>인지·판단·제어</span></h1>
-    <p class="feature-lead">센서 데이터를 읽고, 주행 경로를 결정하고, 차량을 제어합니다. 세 번의 대회를 거치며 시뮬레이터에서 자율주행의 전 과정을 구현했습니다.</p>
-    <a class="feature-button" href="projects/autonomous-driving.html">자율주행 프로젝트 보기 <span aria-hidden="true">↗</span></a>
-  </div>
-  <figure class="feature-poster">
-    <div class="poster-media">
-      <img src="assets/img/autonomous-concept.jpg" width="1536" height="1024" fetchpriority="high" alt="" />
-      <span class="poster-scan" aria-hidden="true"></span>
+  <section class="vehicle-story" id="hero" aria-labelledby="vehicle-title">
+    <div class="vehicle-stage">
+      <div class="vehicle-stage-inner">
+        <header class="vehicle-heading">
+          <h1 id="vehicle-title">자율주행 <span>차량 속으로</span></h1>
+          <a href="#projects">프로젝트로 이동 <span aria-hidden="true">↓</span></a>
+        </header>
+        <div class="vehicle-layout">
+          <figure class="vehicle-figure">
+            <div class="vehicle-drawing">
+              <img class="vehicle-fallback" src="assets/img/autonomous-concept.jpg" width="1536" height="1024" alt="" />
+              <canvas class="vehicle-canvas" aria-hidden="true"></canvas>
+            </div>
+            <figcaption>기술 흐름을 보여주는 차량 콘셉트 모델</figcaption>
+          </figure>
+          <div class="vehicle-panels">
+          <article class="vehicle-panel vehicle-overview" id="vehicle-overview">
+            <h2>인지·판단·제어</h2>
+            <p>센서가 본 장면이 주행 판단을 거쳐 조향과 구동으로 이어집니다. 스크롤을 내려 각 부품에 연결된 기술을 살펴보세요.</p>
+            <div class="vehicle-links">
+              <a href="projects/autonomous-driving.html">대표 프로젝트 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="vehicle-panel vehicle-sensor" id="vehicle-sensor">
+            <h2>카메라·LiDAR</h2>
+            <p>카메라 영상에서 차선과 물체를 찾고, LiDAR의 거리 정보를 같은 좌표계에 맞춰 주변 환경을 해석했습니다.</p>
+            <ul class="vehicle-tags" aria-label="관련 기술"><li>OpenCV</li><li>YOLO</li><li>LiDAR–카메라 캘리브레이션</li><li>센서 융합</li></ul>
+            <div class="vehicle-links">
+              <a href="projects/xycar.html">Xycar 주행 스택 <span aria-hidden="true">↗</span></a>
+              <a href="projects/autonomous-driving.html#fma24">시뮬레이션 센서 융합 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="vehicle-panel vehicle-compute" id="vehicle-compute">
+            <h2>엣지 컴퓨팅 모듈</h2>
+            <p>학습한 모델을 ONNX로 내보내고 INT8로 최적화해 NPU에 배포했습니다. Hailo에서는 자세 추정 결과를 낙상 이벤트로 연결했습니다.</p>
+            <ul class="vehicle-tags" aria-label="관련 기술"><li>ONNX</li><li>INT8 캘리브레이션</li><li>DEEPX NPU</li><li>Hailo-8L</li></ul>
+            <div class="vehicle-links">
+              <a href="projects/capstone2.html">DEEPX 모델 배포 <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/sunmaan22/Personal_Cam_version.2.0">Watchful <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="vehicle-panel vehicle-network" id="vehicle-network">
+            <h2>CAN·LIN 게이트웨이</h2>
+            <p>STM32와 FreeRTOS로 CAN 차량 제어망을 LIN 바디 제어망과 연결하는 다중 ECU 모사 프로젝트에 참여했습니다.</p>
+            <ul class="vehicle-tags" aria-label="관련 기술"><li>CAN</li><li>LIN</li><li>STM32</li><li>FreeRTOS</li><li>DBC</li></ul>
+            <div class="vehicle-links">
+              <a href="https://github.com/HINT-CAN-LIN/freertos-can-lin-gateway/tree/develop">CAN–LIN 팀 저장소 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="vehicle-panel vehicle-drive" id="vehicle-drive">
+            <h2>조향·구동부</h2>
+            <p>후보 경로 중 하나를 선택하고 Pure Pursuit와 PID로 경로를 추종했습니다. 센서에서 시작한 정보가 조향과 속도 명령으로 이어지는 단계입니다.</p>
+            <ul class="vehicle-tags" aria-label="관련 기술"><li>Lattice Planner</li><li>Pure Pursuit</li><li>PID</li><li>MORAI</li></ul>
+            <div class="vehicle-links">
+              <a href="projects/autonomous-driving.html#fma25">FMA 2025 제어 파이프라인 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          </div>
+        </div>
+        <div class="vehicle-controls">
+          <div class="vehicle-progress" aria-hidden="true"><span></span></div>
+          <div class="vehicle-steps" role="group" aria-label="차량 부품 단계">
+            <button type="button" aria-controls="vehicle-overview"><span aria-hidden="true">01</span>전체 차량</button>
+            <button type="button" aria-controls="vehicle-sensor"><span aria-hidden="true">02</span>센서</button>
+            <button type="button" aria-controls="vehicle-compute"><span aria-hidden="true">03</span>엣지 컴퓨팅</button>
+            <button type="button" aria-controls="vehicle-network"><span aria-hidden="true">04</span>차량 통신</button>
+            <button type="button" aria-controls="vehicle-drive"><span aria-hidden="true">05</span>조향·구동</button>
+          </div>
+        </div>
+      </div>
     </div>
-    <figcaption>자율주행 콘셉트 이미지</figcaption>
-  </figure>
-</header>
+  </section>
   <section class="chapter-band" id="projects" aria-labelledby="chapters-title">
     <div class="showcase-wrap">
       <div class="showcase-heading">
