@@ -20,26 +20,23 @@
   <a href="#contact">연락처</a>
 </nav>
 
-<header class="hero" id="hero">
-  <div class="hero-inner">
-    <p class="hero-kicker">ROBOTICS &amp; AUTONOMOUS SYSTEMS</p>
-    <h1>센서를 읽고,<br>판단을 설계하고,<br>차체를 움직인다.</h1>
-    <p class="sub">자율주행 스케일카부터 안내 보조 로봇, 엣지 AI 기반 산업 안전 모니터링까지. 인지·판단·제어 전 영역을 하드웨어부터 소프트웨어까지 직접 구현했습니다.</p>
-    <a class="hero-link" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>
+<main>
+<header class="drive-hero" id="hero">
+  <div class="drive-visual" aria-hidden="true">
+    <canvas width="1600" height="820"></canvas>
   </div>
-  <a class="hero-feature" href="projects/guide-robot.html" aria-label="안내 보조 로봇 BADUK 프로젝트 보기">
-    <div class="project-art baduk-art" aria-hidden="true">
-      <span class="art-caption">BADUK · 시스템 구성</span>
-      <div class="signal-path"><span>Raspberry Pi</span><span>STM32</span></div>
-      <span class="art-name">BADUK</span>
-      <span class="art-foot">ROS SERIAL <span>10 ms</span></span>
-    </div>
-  </a>
+  <div class="drive-hero-inner">
+    <p class="drive-kicker">대표 프로젝트 <span>2024–2025</span></p>
+    <h1>자율주행<br><span>인지·판단·제어</span></h1>
+    <p class="drive-summary">차량 데이터 시각화에서 센서 융합과 경로 계획을 거쳐, 시뮬레이터에서 인지부터 제어까지 이어지는 주행 스택을 구현했습니다.</p>
+    <a class="drive-button" href="projects/autonomous-driving.html">프로젝트 읽기 <span aria-hidden="true">↗</span></a>
+  </div>
+  <p class="drive-caption">주행 경로 개념도</p>
 </header>
 
 <section id="projects" aria-labelledby="projects-title">
   <div class="projects-intro">
-    <h2 id="projects-title">프로젝트</h2>
+    <h2 id="projects-title">다른 프로젝트</h2>
   </div>
 
   <div class="project-grid">
@@ -101,20 +98,6 @@
       <span class="card-cta">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
 
-    <a class="project-card" href="projects/autonomous-driving.html">
-      <div class="card-heading">
-        <span class="project-tag">자율주행 인지·판단·제어 · 04</span>
-        <h3>3개 대회로 이어진 자율주행 발전기</h3>
-      </div>
-      <p>성남시 SHARK 대회부터 MORAI 시뮬레이터 기반 FMA 2024·2025까지, 시뮬레이션 환경에서 단계적으로 발전시킨 인지·계획·제어 스택.</p>
-      <div class="card-metrics-wrap">
-        <div class="card-metrics">
-          <div class="card-metric"><span class="num mono">Three</span><span class="label">SHARK · FMA24 · FMA25</span></div>
-          <div class="card-metric"><span class="num mono">Pipeline</span><span class="label">인지·계획·제어 풀스택</span></div>
-        </div>
-      </div>
-      <span class="card-cta">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </a>
 
   </div>
 </section>
@@ -207,8 +190,11 @@
   </div>
 </section>
 
+</main>
+
 <footer>© PORTFOLIO — PERCEPTION / PLANNING / CONTROL LOG</footer>
 
+<script defer src="assets/js/driving-scene.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
