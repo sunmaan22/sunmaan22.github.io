@@ -3,200 +3,120 @@
   const ctx = canvas?.getContext('2d');
   if (!ctx) return;
 
-  const faces = [];
-  const add = (part, points, fill, edge = '') => faces.push({ part, points, fill, edge });
-  const accents = ['#e5daff', '#79ebff', '#c7ff72', '#ba9aff', '#ffab73'];
+  const assembled = document.querySelector('.vehicle-fallback');
+  const exploded = new Image();
+  exploded.src = canvas.dataset.explodedSrc;
 
-  function box(part, x, y, z, l, h, w, colors) {
-    const a = x - l / 2, b = x + l / 2, c = z - w / 2, d = z + w / 2;
-    const t = y + h;
-    add(part, [[a,t,c],[b,t,c],[b,t,d],[a,t,d]], colors[0], colors[3]);
-    add(part, [[a,y,d],[a,t,d],[b,t,d],[b,y,d]], colors[1]);
-    add(part, [[b,y,d],[b,t,d],[b,t,c],[b,y,c]], colors[2]);
-    add(part, [[a,y,c],[a,t,c],[b,t,c],[b,y,c]], colors[1]);
-    add(part, [[a,y,d],[a,t,d],[a,t,c],[a,y,c]], colors[2]);
-  }
-
-  function cylinder(part, x, y, z, radius, width, colors, vertical = false) {
-    const sides = 32;
-    const point = (angle, side) => vertical
-      ? [x + radius * Math.cos(angle), y + side * width / 2, z + radius * Math.sin(angle)]
-      : [x + radius * Math.cos(angle), y + radius * Math.sin(angle), z + side * width / 2];
-    for (let i = 0; i < sides; i++) {
-      const a = i / sides * Math.PI * 2, b = (i + 1) / sides * Math.PI * 2;
-      add(part, [point(a,-1), point(b,-1), point(b,1), point(a,1)], colors[i % 2]);
-    }
-    for (const side of [-1, 1]) {
-      add(part, Array.from({ length:sides }, (_, i) => point(i / sides * Math.PI * 2, side)), colors[2], colors[3]);
-    }
-  }
-
-  // A stylized engineering model. Dimensions and module positions are illustrative.
-  const sections = [
-    [-2.45,.83,.74],[-2.12,1.04,1.01],[-1.28,1.13,1.04],
-    [.25,1.10,1.03],[1.08,1.04,1.02],[1.91,.97,.99],[2.32,.82,.88],[2.45,.61,.77],
-  ];
-  const paint = ['#d6c6f8','#edddff','#b89be7','#8c6ab2','#493565'];
-  for (let i = 1; i < sections.length; i++) {
-    const [a, at, aw] = sections[i - 1], [b, bt, bw] = sections[i];
-    add('body', [[a,at,-aw*.86],[b,bt,-bw*.86],[b,bt,bw*.86],[a,at,aw*.86]], paint[0]);
-    for (const side of [-1,1]) {
-      add('body', [[a,at,side*aw*.86],[b,bt,side*bw*.86],[b,bt-.15,side*bw],[a,at-.15,side*aw]], paint[1]);
-      add('body', [[a,at-.15,side*aw],[b,bt-.15,side*bw],[b,.57,side*bw],[a,.57,side*aw]], paint[2]);
-      add('body', [[a,.57,side*aw],[b,.57,side*bw],[b,.40,side*bw*.87],[a,.40,side*aw*.87]], paint[3]);
-    }
-  }
-  for (const [x,y,w] of [sections[0], sections.at(-1)]) {
-    add('body', [[x,y,-w*.86],[x,y,w*.86],[x,.43,w*.85],[x,.43,-w*.85]], paint[3]);
-  }
-  // Glazing, pillars and roof panels.
-  add('body', [[-.98,1.59,-.61],[.13,1.62,-.63],[.18,1.62,.63],[-.98,1.59,.61]], '#ead9fa', '#fcf0ff');
-  add('body', [[.13,1.62,-.63],[.18,1.62,.63],[1.08,1.046,.89],[1.08,1.046,-.89]], ['#65598f','#1e203a'], '#bfabed');
-  add('body', [[-.98,1.59,-.61],[-.98,1.59,.61],[-1.82,1.082,.86],[-1.82,1.082,-.86]], ['#66568f','#28203f'], '#ad92d6');
-  for (const s of [-1,1]) {
-    add('body', [[-1.82,1.086,s*.86],[-.98,1.59,s*.61],[.18,1.62,s*.63],[1.08,1.05,s*.89]], ['#66578f','#28213f'], '#d5bbf5');
-    add('body', [[-.50,1.603,s*.62],[-.37,1.607,s*.62],[-.27,1.104,s*.895],[-.37,1.11,s*.894]], '#ad93d1');
-    add('body', [[-.37,1.094,s*.913],[.69,1.066,s*.897],[.66,.64,s*1.037],[-.32,.64,s*1.042]], '#c2a8ec', '#a287c9');
-    add('body', [[.32,1.042,s*.933],[.61,1.040,s*.934],[.59,.996,s*.972],[.30,.997,s*.972]], '#755a9d');
-    add('body', [[1.93,.97,s*.84],[2.33,.82,s*.76],[2.43,.69,s*.76],[2.18,.75,s*.91]], '#f7f4ff', '#b8ddff');
-    add('body', [[-2.45,.775,s*.72],[-2.16,.941,s*.85],[-2.17,.858,s*.92],[-2.45,.697,s*.72]], '#fa759d');
-  }
-  add('body', [[2.46,.58,-.59],[2.46,.58,.59],[2.46,.46,.51],[2.46,.46,-.51]], '#1c182e', '#796199');
-
-  // Floor, axles, wheels and a generic control unit.
-  const metal = ['#565168','#272338','#1e1a2d','#8a779e'];
-  box('drive',0,.27,0,4.48,.14,1.56,metal);
-  for (const x of [-1.57,1.58]) {
-    box('drive',x,.407,0,.20,.12,2.06,metal);
-    for (const s of [-1,1]) {
-      cylinder('drive',x,.43,s*.99,.44,.30,['#201a29','#30263a','#211b2c','#4b3d5a']);
-      for (const [r,w,c] of [[.312,.015,['#3e314f','#4b3c5c','#675482','#a99ac3']],[.248,.018,['#211d2e','#211d2e','#281f39','#aaa1bc']],[.077,.024,['#a7a0ba','#a7a0ba','#d3cae6','#6e5b83']]]) {
-        cylinder('drive',x,.43,s*1.15,r,w,c);
-      }
-      for (let i = 0; i < 5; i++) {
-        const a = i * Math.PI * .4, p = (r,d) => [x + r*Math.cos(a+d),.43 + r*Math.sin(a+d),s*1.166];
-        add('drive',[p(.064,-.26),p(.249,-.055),p(.248,.11),p(.064,.28)], '#b7aeca');
-      }
-    }
-  }
-  box('drive',1.03,.42,0,.60,.21,.65,['#7e5671','#502d4a','#443047','#ffab73']);
-
-  // Roof LiDAR and a forward-facing camera pod.
-  cylinder('sensor',-.42,1.68,0,.24,.12,['#283444','#263348','#4c93af','#7de5ef'],true);
-  cylinder('sensor',-.42,1.77,0,.19,.08,['#22546b','#2a7791','#83dceb','#ddfaff'],true);
-  box('sensor',.48,1.39,0,.24,.10,.30,['#3a758c','#203d57','#23465e','#79ebff']);
-
-  // Compute board, heat sink and connector banks.
-  box('compute',.43,.54,-.09,.86,.07,.64,['#286655','#153d3d','#164241','#a6efad']);
-  box('compute',.45,.61,-.10,.43,.12,.39,['#799e7d','#40725f','#436862','#d1ffab']);
-  for (let i = 0; i < 6; i++) box('compute',.27+i*.072,.73,-.10,.028,.074,.34,['#b3db95','#6b9876','#87b487','#ccf2aa']);
-  for (const z of [-.335,.165]) box('compute',.54,.61,z,.43,.045,.065,['#e2c785','#a47d54','#6c574d']);
-
-  // Gateway ECU and a pair of representative bus connectors.
-  box('network',-1.02,.50,.32,.78,.12,.60,['#76639d','#403656','#503e69','#c5a6ff']);
-  box('network',-1,.62,.32,.54,.11,.40,['#a585d1','#594573','#6e538b','#dfc6ff']);
-  for (let i = 0; i < 5; i++) box('network',-1.25+i*.115,.51,.665,.062,.08,.14,['#bda0de','#765795','#684b85']);
-
-  const order = { body:0, sensor:1, compute:2, network:3, drive:4 };
-  const destinations = [[-.40,1.04,-.35],[-1.80,.90,.50],[.53,1.12,1.20],[-1.20,.28,1.21],[.55,-.48,.30]];
-  const anchors = [[.2,1.48,0],[-.42,1.83,0],[.45,.83,-.10],[-1,.77,.32],[1.58,.44,.99]];
-  const clamp = value => Math.max(0, Math.min(1, value));
-  const smooth = value => value * value * (3 - 2 * value);
-
-  function render(progress, step) {
-    const { width, height } = canvas.getBoundingClientRect();
-    if (!width || !height) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (canvas.width !== Math.round(width*dpr) || canvas.height !== Math.round(height*dpr)) {
-      canvas.width = Math.round(width*dpr);
-      canvas.height = Math.round(height*dpr);
-    }
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.clearRect(0,0,width,height);
-    const spread = smooth(clamp(progress * 2));
-    const size = Math.min(width/(5.65+spread*1.9),height/(3.8+spread*1.2));
-    const project = ([x,y,z]) => [width*.50+(x*.82-z*.57)*size,
-      height*(.535+spread*.145)+(-y*.84+(x*.57+z*.82)*.54)*size,
-      (x*.57+z*.82)*.84+y*.54];
-    const offsets = destinations.map((xyz,i) => {
-      const fraction = smooth(clamp(i === 0 ? (progress-.07)*3.5 : (progress-(i-1)*.22)*4));
-      return xyz.map(value => value * fraction);
+  function ready(image) {
+    if (image.complete) return image.naturalWidth ? Promise.resolve() : Promise.reject(new Error('Vehicle image is unavailable'));
+    return new Promise((resolve, reject) => {
+      image.addEventListener('load', resolve, { once:true });
+      image.addEventListener('error', reject, { once:true });
     });
-    const shifted = (point,i) => project(point.map((value,axis) => value+offsets[i][axis]));
-    const path = points => {
-      ctx.beginPath();
-      for (const [i,[x,y]] of points.entries()) i ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
-    };
-
-    const floor = project([0,-.54,0]);
-    const halo = ctx.createRadialGradient(floor[0],floor[1],0,floor[0],floor[1],size*2.64);
-    halo.addColorStop(0,'#ad7eff6b');
-    halo.addColorStop(.43,'#7235d152');
-    halo.addColorStop(1,'#4e219500');
-    ctx.save();
-    ctx.translate(floor[0],floor[1]);
-    ctx.scale(1,.42);
-    ctx.translate(-floor[0],-floor[1]);
-    ctx.fillStyle = halo;
-    ctx.fillRect(0,0,width,height*1.6);
-    for (const radius of [1.72,2.25,2.73]) {
-      ctx.beginPath();
-      ctx.arc(floor[0],floor[1],size*radius,0,Math.PI*2);
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = '#bc9aef42';
-      ctx.stroke();
-    }
-    ctx.restore();
-
-    const bodyOpacity = 1 - .76 * smooth(clamp((progress-.14)*4));
-    const drawing = faces.map(face => {
-      const id = order[face.part];
-      const points = face.points.map(point => shifted(point,id));
-      const depth = points.reduce((sum,point) => sum + point[2],0) / points.length;
-      return { ...face, id, points, depth };
-    }).sort((a,b) => a.depth-b.depth);
-    for (const { points, fill, edge, id } of drawing) {
-      const [a,b,c] = points;
-      const cross = (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
-      if (Math.abs(cross) < .01) continue;
-      ctx.globalAlpha = id === 0 ? bodyOpacity : 1;
-      path(points);
-      ctx.closePath();
-      if (Array.isArray(fill)) {
-        const ys = points.map(point => point[1]);
-        const shade = ctx.createLinearGradient(0,Math.min(...ys),0,Math.max(...ys)+.1);
-        shade.addColorStop(0,fill[0]);
-        shade.addColorStop(1,fill[1]);
-        ctx.fillStyle = shade;
-      } else ctx.fillStyle = fill;
-      ctx.fill();
-      if (!edge) continue;
-      ctx.strokeStyle = edge;
-      ctx.lineWidth = .7;
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-
-    if (step === 0) return;
-    const [x,y] = shifted(anchors[step],step);
-    const mobile = window.innerWidth <= 760;
-    const lineX = mobile ? width * .5 : width;
-    const lineY = mobile ? height - 6 : height * .5;
-    const bend = mobile ? [lineX,y+(lineY-y)*.74] : [x+(lineX-x)*.72,lineY];
-    ctx.strokeStyle = accents[step];
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4,4]);
-    path([[x,y],bend,[lineX,lineY]]);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.beginPath();
-    ctx.arc(x,y,12,0,Math.PI*2);
-    ctx.stroke();
-    ctx.fillStyle = accents[step];
-    ctx.beginPath();
-    ctx.arc(x,y,4,0,Math.PI*2);
-    ctx.fill();
   }
 
-  canvas.dispatchEvent(new CustomEvent('vehicle-renderer', { bubbles:true, detail:{ render } }));
+  Promise.all([ready(assembled), ready(exploded)]).then(() => {
+    const layers = [
+      { bounds:[.123,.606,.754,.394], shift:[0,-.169], start:.03, duration:.89 }, // Chassis
+      { bounds:[.172,.432,.197,.119], shift:[.185,.092], start:.065, duration:.27 }, // Sensors
+      { bounds:[.383,.398,.258,.166], shift:[0,.111], start:.19, duration:.31 }, // Compute
+      { bounds:[.652,.444,.181,.112], shift:[-.165,.071], start:.38, duration:.31 }, // Gateway
+      { bounds:[.122,.025,.756,.363], shift:[0,.320], start:.02, duration:.50 }, // Shell
+    ].map(layer => ({ ...layer, image: sprite(exploded, layer.bounds, 6) }));
+    const cover = sprite(assembled, [0,0,1,1], 62);
+
+    // Feather each plate in its empty studio margins so the edges can overlap cleanly.
+    function sprite(source, [x,y,w,h], feather) {
+      const tile = document.createElement('canvas');
+      tile.width = Math.round(source.naturalWidth * w);
+      tile.height = Math.round(source.naturalHeight * h);
+      const paint = tile.getContext('2d');
+      paint.drawImage(source, x * source.naturalWidth, y * source.naturalHeight,
+        tile.width, tile.height, 0, 0, tile.width, tile.height);
+      paint.globalCompositeOperation = 'destination-in';
+      for (const horizontal of [true,false]) {
+        const ramp = paint.createLinearGradient(0,0,horizontal ? tile.width : 0,horizontal ? 0 : tile.height);
+        const fade = feather / (horizontal ? tile.width : tile.height);
+        ramp.addColorStop(0,'transparent');
+        ramp.addColorStop(fade,'black');
+        ramp.addColorStop(1-fade,'black');
+        ramp.addColorStop(1,'transparent');
+        paint.fillStyle = ramp;
+        paint.fillRect(0,0,tile.width,tile.height);
+      }
+      return tile;
+    }
+
+    const anchors = [[.275,.478],[.518,.474],[.746,.491],[.701,.795]];
+    const accents = ['#acd9eb','#d1dfb1','#c8c3e9','#e9ceaf'];
+    function ease(value) {
+      const t = Math.min(1,Math.max(0,value));
+      return t * t * (3-2*t);
+    }
+
+    function render(progress, step) {
+      const { width, height } = canvas.getBoundingClientRect();
+      if (!width || !height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1,2);
+      const pixels = [Math.round(width*dpr),Math.round(height*dpr)];
+      if (canvas.width !== pixels[0] || canvas.height !== pixels[1]) {
+        canvas.width = pixels[0];
+        canvas.height = pixels[1];
+      }
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      ctx.clearRect(0,0,canvas.width/dpr,canvas.height/dpr);
+      ctx.fillStyle = '#101114';
+      ctx.fillRect(0,0,canvas.width/dpr,canvas.height/dpr);
+      ctx.globalCompositeOperation = 'lighten';
+      const fade = ease((progress - .025)/.105);
+      const aspect = exploded.naturalWidth / exploded.naturalHeight;
+      const fitWidth = Math.min(width * 1.06,height * aspect);
+      const fitHeight = fitWidth / aspect;
+      const left = (width-fitWidth) / 2, top = (height-fitHeight) / 2;
+      if (fade < 1) {
+        ctx.globalAlpha = 1-fade;
+        const viewWidth = Math.min(width * 1.13,height * 1.06 * assembled.naturalWidth / assembled.naturalHeight);
+        const viewHeight = viewWidth * assembled.naturalHeight / assembled.naturalWidth;
+        ctx.drawImage(cover,(width-viewWidth)/2,(height-viewHeight)/2-height*.075,viewWidth,viewHeight);
+      }
+      if (fade > 0) {
+        ctx.globalAlpha = fade;
+        const positions = layers.map(({ bounds:[x,y,w,h], shift, start, duration, image }) => {
+          const move = 1 - ease((progress-start)/duration);
+          const dx = shift[0]*move, dy = shift[1]*move;
+          ctx.drawImage(image,left+(x+dx)*fitWidth,top+(y+dy)*fitHeight,w*fitWidth,h*fitHeight);
+          return [dx,dy];
+        });
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = 'source-over';
+        if (step > 0) {
+          const [dx,dy] = positions[step === 4 ? 0 : step];
+          const [rx,ry] = anchors[step-1];
+          const x = left+(rx+dx)*fitWidth, y = top+(ry+dy)*fitHeight;
+          const mobile = window.innerWidth <= 850;
+          const endX = mobile ? width*.5 : width;
+          const endY = mobile ? Math.min(height-15,top+fitHeight+7) : height*.5;
+          ctx.strokeStyle = accents[step-1];
+          ctx.fillStyle = accents[step-1];
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x,y);
+          if (mobile) ctx.lineTo(x,endY-11);
+          else ctx.lineTo(Math.max(x+16,width*.88),endY);
+          ctx.lineTo(endX,endY);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(x,y,8,0,Math.PI*2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(x,y,2.5,0,Math.PI*2);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    canvas.dispatchEvent(new CustomEvent('vehicle-renderer', { bubbles:true, detail:{ render } }));
+  }).catch(() => { /* Keep the cover image and all project links available. */ });
 })();
