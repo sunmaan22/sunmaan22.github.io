@@ -5,7 +5,11 @@
   const stage = story.querySelector('.vehicle-stage');
   const steps = [...story.querySelectorAll('.vehicle-steps button')];
   const panels = [...story.querySelectorAll('.vehicle-panel')];
-  const motion = window.matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 640px)');
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  const viewport = window.matchMedia('(min-height: 430px)');
+  const toggle = story.querySelector('.vehicle-motion-toggle');
+  let motionEnabled = false;
+  const canAnimate = () => viewport.matches && (motion.matches || motionEnabled);
 
   story.addEventListener('vehicle-renderer', ({ detail: { render } }) => {
     let step = -1;
@@ -13,7 +17,7 @@
 
     function update() {
       pending = false;
-      if (!motion.matches) {
+      if (!canAnimate()) {
         render(1, 0);
         return;
       }
@@ -40,9 +44,11 @@
     }
 
     function layout() {
-      story.classList.toggle('vehicle-pinned', motion.matches);
+      story.classList.toggle('vehicle-pinned', canAnimate());
+      toggle.hidden = motion.matches || !viewport.matches;
+      toggle.setAttribute('aria-pressed', String(motionEnabled));
       stage.dataset.step = '0';
-      if (!motion.matches) panels.forEach(panel => { panel.hidden = false; });
+      if (!canAnimate()) panels.forEach(panel => { panel.hidden = false; });
       step = -1;
       update();
     }
@@ -57,9 +63,18 @@
     });
 
     story.classList.add('vehicle-ready');
-    window.addEventListener('scroll', () => { if (motion.matches) schedule(); }, { passive:true });
+    window.addEventListener('scroll', () => { if (canAnimate()) schedule(); }, { passive:true });
     window.addEventListener('resize', schedule);
-    motion.addEventListener('change', layout);
+    toggle.addEventListener('click', () => {
+      motionEnabled = !motionEnabled;
+      window.scrollTo({ top: window.scrollY + story.getBoundingClientRect().top, behavior:'instant' });
+      layout();
+    });
+    motion.addEventListener('change', () => {
+      motionEnabled = false;
+      layout();
+    });
+    viewport.addEventListener('change', layout);
     layout();
   }, { once:true });
 })();
