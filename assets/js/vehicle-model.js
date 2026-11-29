@@ -82,7 +82,8 @@
       ctx.fillStyle = '#101114';
       ctx.fillRect(0,0,canvas.width/dpr,canvas.height/dpr);
       const aspect = exploded.naturalWidth / exploded.naturalHeight;
-      const fitWidth = Math.min(width * 1.05,height * aspect);
+      const zoom = 1 + (window.innerWidth <= 850 ? .32 : .22) * (1-ease(progress/.62));
+      const fitWidth = Math.min(width * 1.05 * zoom,height * aspect);
       const fitHeight = fitWidth / aspect;
       const left = (width-fitWidth) / 2, top = (height-fitHeight) / 2;
       const positions = layers.map(({ bounds:[x,y,w,h], shift, start, duration, outline, image }, index) => {

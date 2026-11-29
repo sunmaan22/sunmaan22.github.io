@@ -16,20 +16,38 @@
 <a class="showcase-skip" href="#content">본문으로 건너뛰기</a>
 <header class="vehicle-masthead">
 <nav class="showcase-nav" aria-label="주 메뉴">
-  <a class="showcase-name" href="#hero">sunmaan22<span aria-hidden="true">.</span></a>
+  <a class="showcase-name" href="#about">sunmaan22<span aria-hidden="true">.</span></a>
   <div>
     <a href="#work">프로젝트</a>
-    <a href="#hero">차량 분해</a>
+    <a href="#about">소개</a>
     <a href="#contact">연락처</a>
   </div>
 </nav>
 </header>
 <main id="content">
+  <section class="portfolio-intro" id="about" aria-labelledby="intro-title">
+    <div class="portfolio-intro-inner">
+      <div>
+        <p class="portfolio-intro-focus">자율주행 · 임베디드 · 엣지 AI</p>
+        <h1 id="intro-title">배선민</h1>
+        <p class="portfolio-intro-lead">센서 데이터를 읽는 단계부터 차량이 움직이는 순간까지, 인지·판단·제어를 잇는 소프트웨어를 구현합니다.</p>
+        <div class="portfolio-intro-links">
+          <a class="portfolio-intro-primary" href="#hero">차량 구조 살펴보기 <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/sunmaan22">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="portfolio-profile">
+        <div><dt>학력 · 전공</dt><dd>아주대학교 전자공학과</dd></div>
+        <div><dt>관심 분야</dt><dd>자율주행 인지·제어, 차량 통신·RTOS, 온디바이스 추론</dd></div>
+        <div><dt>주로 사용하는 언어</dt><dd>Python, C++, C</dd></div>
+      </dl>
+    </div>
+  </section>
   <section class="vehicle-story" id="hero" aria-labelledby="vehicle-title">
     <div class="vehicle-stage">
       <div class="vehicle-stage-inner">
         <header class="vehicle-heading">
-          <h1 id="vehicle-title">자율주행의 <span>구조</span></h1>
+          <h2 id="vehicle-title">자율주행의 <span>구조</span></h2>
           <div class="vehicle-heading-actions">
             <button class="vehicle-motion-toggle" type="button" aria-pressed="false" aria-label="스크롤 분해 모션" hidden>스크롤 분해 시작 ↓</button>
             <a href="#projects">프로젝트로 이동 <span aria-hidden="true">↓</span></a>
@@ -47,14 +65,14 @@
           </figure>
           <div class="vehicle-panels">
           <article class="vehicle-panel vehicle-overview" id="vehicle-overview">
-            <h2>인지·판단·제어</h2>
+            <h3>인지·판단·제어</h3>
             <p>센서가 읽은 신호가 조향과 구동으로 이어지기까지. 스크롤을 내려 부품과 기술을 살펴보세요.</p>
             <div class="vehicle-links">
               <a href="projects/autonomous-driving.html">대표 프로젝트 보기 <span aria-hidden="true">↗</span></a>
             </div>
           </article>
           <article class="vehicle-panel vehicle-sensor" id="vehicle-sensor">
-            <h2>카메라·LiDAR</h2>
+            <h3>카메라·LiDAR</h3>
             <p>카메라 영상에서 차선과 물체를 찾고, LiDAR의 거리 정보를 같은 좌표계에 맞춰 주변 환경을 해석했습니다.</p>
             <ul class="vehicle-tags" aria-label="관련 기술"><li>OpenCV</li><li>YOLO</li><li>LiDAR–카메라 캘리브레이션</li><li>센서 융합</li></ul>
             <div class="vehicle-links">
@@ -63,7 +81,7 @@
             </div>
           </article>
           <article class="vehicle-panel vehicle-compute" id="vehicle-compute">
-            <h2>엣지 컴퓨팅 모듈</h2>
+            <h3>엣지 컴퓨팅 모듈</h3>
             <p>학습한 모델을 ONNX로 내보내고 INT8로 최적화해 NPU에 배포했습니다. Hailo에서는 자세 추정 결과를 낙상 이벤트로 연결했습니다.</p>
             <ul class="vehicle-tags" aria-label="관련 기술"><li>ONNX</li><li>INT8 캘리브레이션</li><li>DEEPX NPU</li><li>Hailo-8L</li></ul>
             <div class="vehicle-links">
@@ -72,7 +90,7 @@
             </div>
           </article>
           <article class="vehicle-panel vehicle-network" id="vehicle-network">
-            <h2>CAN·LIN 게이트웨이</h2>
+            <h3>CAN·LIN 게이트웨이</h3>
             <p>STM32와 FreeRTOS로 CAN 차량 제어망을 LIN 바디 제어망과 연결하는 다중 ECU 모사 프로젝트에 참여했습니다.</p>
             <ul class="vehicle-tags" aria-label="관련 기술"><li>CAN</li><li>LIN</li><li>STM32</li><li>FreeRTOS</li><li>DBC</li></ul>
             <div class="vehicle-links">
@@ -80,7 +98,7 @@
             </div>
           </article>
           <article class="vehicle-panel vehicle-drive" id="vehicle-drive">
-            <h2>조향·구동부</h2>
+            <h3>조향·구동부</h3>
             <p>후보 경로 중 하나를 선택하고 Pure Pursuit와 PID로 경로를 추종했습니다. 센서에서 시작한 정보가 조향과 속도 명령으로 이어지는 단계입니다.</p>
             <ul class="vehicle-tags" aria-label="관련 기술"><li>Lattice Planner</li><li>Pure Pursuit</li><li>PID</li><li>MORAI</li></ul>
             <div class="vehicle-links">

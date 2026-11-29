@@ -14,15 +14,23 @@
   story.addEventListener('vehicle-renderer', ({ detail: { render } }) => {
     let step = -1;
     let pending = false;
+    let rendered = null;
+    let lastFrame = 0;
 
-    function update() {
+    function update(time) {
       pending = false;
       if (!canAnimate()) {
         render(1, 0);
         return;
       }
       const travel = Math.max(1, story.offsetHeight - stage.offsetHeight);
-      const progress = Math.min(1, Math.max(0, -story.getBoundingClientRect().top / travel));
+      const target = Math.min(1, Math.max(0, -story.getBoundingClientRect().top / travel));
+      const elapsed = lastFrame && time ? Math.min(time - lastFrame, 48) : 16;
+      rendered = rendered === null ? target : rendered + (target - rendered) * (1 - Math.exp(-elapsed / 42));
+      if (Math.abs(rendered - target) < .0015) rendered = target;
+      lastFrame = rendered === target ? 0 : time;
+      if (rendered !== target) schedule();
+      const progress = rendered;
       const next = Math.min(steps.length - 1, Math.floor(progress * steps.length));
       if (next !== step) {
         step = next;
@@ -51,6 +59,8 @@
       stage.dataset.step = '0';
       if (!canAnimate()) panels.forEach(panel => { panel.hidden = false; });
       step = -1;
+      rendered = null;
+      lastFrame = 0;
       update();
     }
 
