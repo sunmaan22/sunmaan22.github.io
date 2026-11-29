@@ -8,32 +8,36 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/showcase.css">
 </head>
-<body class="driving-story">
+<body class="driving-story showcase-story">
 
 <div class="scroll-progress" id="scrollProgress"></div>
 
-<nav>
-  <a href="../index.html" class="tag"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>HOME</a>
-  <a href="../index.html#stack">스택</a>
-  <a href="guide-robot.html">안내로봇</a>
-  <a href="capstone2.html">디지털트윈</a>
-  <a href="xycar.html">사이카</a>
-  <a href="autonomous-driving.html" class="active">자율주행</a>
+<nav class="showcase-nav" aria-label="주 메뉴">
+  <a class="showcase-name" href="../index.html">sunmaan22<span aria-hidden="true">.</span></a>
+  <div>
+    <a href="#driving-overview">개요</a>
+    <a href="#fma25">FMA 2025</a>
+    <a href="../index.html#contact">연락처</a>
+  </div>
 </nav>
 
 <main>
-<header class="drive-hero drive-hero-detail" id="hero">
-  <div class="drive-visual" aria-hidden="true">
-    <canvas width="1600" height="820"></canvas>
+<header class="feature-hero feature-hero-detail" id="hero">
+  <div class="feature-copy">
+    <p class="feature-meta"><span></span>시뮬레이션 주행 프로젝트 <span class="feature-year">2024–2025</span></p>
+    <h1>자율주행<span>인지·판단·제어</span></h1>
+    <p class="feature-lead">SHARK 2024부터 FMA 2025까지. 차량 상태 시각화에서 시작해 센서 융합, 경로 계획, 조향과 속도 제어까지 구현 범위를 넓혔습니다.</p>
+    <a class="feature-button" href="#fma25">FMA 2025 구현 보기 <span aria-hidden="true">↓</span></a>
   </div>
-  <div class="drive-hero-inner">
-    <p class="drive-kicker">자율주행 프로젝트 <span>2024–2025</span></p>
-    <h1>자율주행<br><span>인지·판단·제어</span></h1>
-    <p class="drive-summary">SHARK 2024부터 FMA 2025까지, 세 대회를 거치며 발전시킨 시뮬레이션 주행 시스템.</p>
-    <a class="drive-button" href="#driving-overview">프로젝트 개요 <span aria-hidden="true">↓</span></a>
-  </div>
-  <p class="drive-caption">주행 경로 개념도</p>
+  <figure class="feature-poster">
+    <div class="poster-media">
+      <img src="../assets/img/autonomous-concept.jpg" width="1536" height="1024" fetchpriority="high" alt="" />
+      <span class="poster-scan" aria-hidden="true"></span>
+    </div>
+    <figcaption>자율주행 콘셉트 이미지</figcaption>
+  </figure>
 </header>
 
 <section id="driving-overview" class="driving-overview" aria-labelledby="overview-title">
@@ -246,7 +250,6 @@ flowchart LR
 
 <footer>© PORTFOLIO — PERCEPTION / PLANNING / CONTROL LOG</footer>
 
-<script defer src="../assets/js/driving-scene.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
