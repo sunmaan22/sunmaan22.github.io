@@ -187,12 +187,6 @@
   .vehicle-stage-inner{padding-top:17px;}
 }
 
-.vehicle-heading-actions{display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px 15px;}
-.vehicle-motion-toggle{
-  color:#161e25; background:#d6e9f1; border:1px solid #d6e9f1;
-  border-radius:3px; padding:6px 9px; font:inherit; font-weight:700; font-size:.76rem; cursor:pointer;
-}
-.vehicle-motion-toggle[aria-pressed=true]{color:#e4edf2; background:transparent; border-color:#8898a278;}
 @media (max-height:639px){
   .vehicle-pinned{height:calc(100svh + clamp(520px,118svh,850px));}
   .vehicle-stage-inner{gap:8px; padding-block:15px 22px;}
