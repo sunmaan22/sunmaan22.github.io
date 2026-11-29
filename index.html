@@ -7,13 +7,14 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/css/showcase.css">
 <script defer src="assets/js/project-chapters.js"></script>
+<script defer src="assets/js/project-filters.js"></script>
 </head>
 <body class="showcase-home">
 <a class="showcase-skip" href="#content">본문으로 건너뛰기</a>
 <nav class="showcase-nav" aria-label="주 메뉴">
   <a class="showcase-name" href="#hero">sunmaan22<span aria-hidden="true">.</span></a>
   <div>
-    <a href="#projects">프로젝트</a>
+    <a href="#work">프로젝트</a>
     <a href="#stack">기술 스택</a>
     <a href="#contact">연락처</a>
   </div>
@@ -91,45 +92,373 @@
       </div>
     </div>
   </section>
-  <section class="showcase-wrap showcase-work" aria-labelledby="work-title">
-    <div class="showcase-heading"><h2 id="work-title">다른 프로젝트</h2></div>
-    <div class="work-grid">
-      <a class="work-card" href="projects/guide-robot.html">
-        <div class="work-figure robot"><span>10 ms</span><small>STM32 제어 루프</small></div>
-        <div class="work-copy">
-          <p>BADUK</p>
-          <h3>안내 보조 로봇</h3>
-          <p>Raspberry Pi에서 인지·경로를 처리하고, STM32에서 구동과 안전 정지를 제어했습니다.</p>
-          <span aria-hidden="true" class="work-arrow">↗</span>
+  <section class="showcase-wrap showcase-work" id="work" aria-labelledby="work-title">
+    <div class="showcase-heading">
+      <h2 id="work-title">프로젝트 아카이브</h2>
+      <p>차량 네트워크, MCU 제어, 모델 배포와 영상 처리까지.</p>
+    </div>
+    <div class="work-toolbar" hidden>
+      <div class="work-filters" role="group" aria-label="프로젝트 분야 필터">
+        <button type="button" data-filter="all" aria-pressed="true" aria-controls="work-grid">전체</button>
+        <button type="button" data-filter="vehicle" aria-pressed="false" aria-controls="work-grid">자동차 · CAN</button>
+        <button type="button" data-filter="rtos" aria-pressed="false" aria-controls="work-grid">임베디드 · RTOS</button>
+        <button type="button" data-filter="edge" aria-pressed="false" aria-controls="work-grid">모델 최적화 · 엣지 AI</button>
+        <button type="button" data-filter="vision" aria-pressed="false" aria-controls="work-grid">비전 처리</button>
+        <button type="button" data-filter="study" aria-pressed="false" aria-controls="work-grid">설계 · 학습</button>
+      </div>
+      <p class="work-count" role="status">12개</p>
+    </div>
+    <div class="work-grid" id="work-grid">
+      <article class="work-card" data-topics="vehicle rtos">
+        <div class="work-figure network">
+          <span>CAN ↔ LIN</span>
+          <small>500 kbps CAN · 19.2 kbps LIN</small>
         </div>
-      </a>
-      <a class="work-card" href="projects/capstone2.html">
-        <div class="work-figure twin"><span>0.1 s</span><small>엣지 탐지 지연</small></div>
         <div class="work-copy">
-          <p>디지털 트윈</p>
-          <h3>산업 안전 모니터링</h3>
-          <p>LiDAR와 CCTV를 정합하고, 작업자 위치와 보호구 탐지 결과를 관제 화면으로 보냈습니다.</p>
-          <span aria-hidden="true" class="work-arrow">↗</span>
+          <p class="work-type">차량 네트워크 · 팀 프로젝트</p>
+          <h3>FreeRTOS CAN–LIN Gateway</h3>
+          <p class="work-summary">STM32 기반 다중 ECU 모사 환경에서 차량 제어용 CAN과 바디 제어용 LIN을 연결한 팀 프로젝트.</p>
+          <ul class="work-tags" aria-label="사용 기술">
+            <li>STM32</li>
+            <li>FreeRTOS</li>
+            <li>CAN</li>
+            <li>LIN</li>
+            <li>DBC</li>
+          </ul>
+          <details class="work-details">
+            <summary>구현 내용 및 기록</summary>
+            <ul>
+              <li>CAN의 VCU·가상 모터·클러스터와 LIN의 도어·램프를 Gateway ECU로 연결했습니다.</li>
+              <li>게이트웨이에서 양방향 신호 라우팅, LIN 스케줄, 네트워크 상태와 고장 전파를 다루고, 영향받은 ECU에 로컬 Fail-safe를 배치했습니다.</li>
+              <li>PC 진단 도구에서는 CANable을 통한 모니터링, DBC 디코딩, 로깅과 자동 테스트를 다룹니다.</li>
+            </ul>
+          </details>
+          <div class="work-links">
+            <a href="https://github.com/HINT-CAN-LIN/freertos-can-lin-gateway/tree/develop" aria-label="FreeRTOS CAN–LIN Gateway 팀 저장소">팀 저장소 <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-      </a>
-      <a class="work-card" href="projects/xycar.html">
-        <div class="work-figure xycar"><span>HSV + PID</span><small>차선 추종</small></div>
+      </article>
+      <article class="work-card" data-topics="edge vision">
+        <div class="work-figure twin">
+          <span>INT8</span>
+          <small>CCTV 캘리브레이션 이미지 189장</small>
+        </div>
         <div class="work-copy">
-          <p>Xycar</p>
-          <h3>국민대 SDV 자율주행 경진대회</h3>
-          <p>카메라와 LiDAR로 차선을 추종하고, 장애물 회피와 추월 미션을 구현했습니다.</p>
-          <span aria-hidden="true" class="work-arrow">↗</span>
+          <p class="work-type">엣지 AI · 기업제안 캡스톤</p>
+          <h3>DEEPX NPU 모델 최적화와 디지털 트윈</h3>
+          <p class="work-summary">작업자와 보호구를 탐지하는 YOLOv8-n을 DEEPX NPU에 배포하고, CCTV와 LiDAR 결과를 관제 화면으로 연결했습니다.</p>
+          <ul class="work-tags" aria-label="사용 기술">
+            <li>YOLOv8-n</li>
+            <li>ONNX</li>
+            <li>DX-COM</li>
+            <li>ROS2</li>
+            <li>ByteTrack</li>
+          </ul>
+          <details class="work-details">
+            <summary>구현 내용 및 기록</summary>
+            <ul>
+              <li>커스텀 데이터로 학습한 모델을 ONNX로 내보내고 DX-COM으로 FP32·INT8 DXNN 바이너리를 생성했습니다. INT8 캘리브레이션에는 현장 CCTV에서 추출한 189장을 사용했습니다.</li>
+              <li>추론 결과에 ByteTrack ID를 붙이고 Unix Domain Socket 브리지로 ROS2 탐지 메시지에 연결했습니다.</li>
+              <li>LiDAR와 CCTV를 좌표계·시간 기준으로 정합하고, 작업자 위치를 SLAM 지도에 투영해 MQTT로 전송했습니다.</li>
+            </ul>
+          </details>
+          <div class="work-links">
+            <a href="projects/capstone2.html" aria-label="DEEPX NPU 모델 최적화와 디지털 트윈 캡스톤 상세">캡스톤 상세 <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/Jeomyo/multi-sensor-safety-monitor" aria-label="DEEPX NPU 모델 최적화와 디지털 트윈 팀 저장소">팀 저장소 <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-      </a>
+      </article>
+      <article class="work-card" data-topics="rtos">
+        <div class="work-figure rtos">
+          <span>6 Tasks</span>
+          <small>9단 PWM · 1 ms RTOS 틱</small>
+        </div>
+        <div class="work-copy">
+          <p class="work-type">임베디드 · RTOS 구현</p>
+          <h3>FreeRTOS 실링팬 컨트롤러</h3>
+          <p class="work-summary">ATmega128에서 팬 속도 제어, 초 단위 취침 타이머, 조도 기반 야간 모드를 여섯 개 태스크로 구성했습니다.</p>
+          <ul class="work-tags" aria-label="사용 기술">
+            <li>C</li>
+            <li>ATmega128</li>
+            <li>FreeRTOS</li>
+            <li>PWM</li>
+            <li>ADC</li>
+          </ul>
+          <details class="work-details">
+            <summary>구현 내용 및 기록</summary>
+            <ul>
+              <li>키 입력을 큐로 상태 머신에 전달하고, 만료 알람은 태스크 알림으로 부저를 깨우도록 구성했습니다.</li>
+              <li>7세그먼트는 2 ms마다 갱신하고 LCD는 바뀐 줄만 기록하도록 분리했습니다.</li>
+              <li>16비트 틱이 순환해도 카운트다운이 이어지도록 틱 차이를 32비트 초 카운터에 누적했습니다.</li>
+            </ul>
+          </details>
+          <div class="work-links">
+            <a href="https://github.com/sunmaan22/FreeRTOS_Ceiling_Fan" aria-label="FreeRTOS 실링팬 컨트롤러 GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="work-card" data-topics="vehicle vision">
+        <div class="work-figure xycar">
+          <span>HSV + PID</span>
+          <small>GPS 없는 실내 트랙</small>
+        </div>
+        <div class="work-copy">
+          <p class="work-type">자동차 · 국민대 SDV 경진대회</p>
+          <h3>Xycar 카메라·LiDAR 주행 스택</h3>
+          <p class="work-summary">카메라 차선 추종, LiDAR 라바콘 회피, YOLOv5n 차량 탐지와 신호등 인식을 ROS1 노드로 연결했습니다.</p>
+          <ul class="work-tags" aria-label="사용 기술">
+            <li>ROS1</li>
+            <li>OpenCV</li>
+            <li>YOLOv5n</li>
+            <li>Pure Pursuit</li>
+          </ul>
+          <details class="work-details">
+            <summary>구현 내용 및 기록</summary>
+            <ul>
+              <li>HSV와 Hough 변환으로 차선을 찾고, 곡률·검출 신뢰도에 따라 적응형 PID의 조향 게인을 조정했습니다.</li>
+              <li>LiDAR로 라바콘 양쪽 경계를 구성하고, 중앙 경로를 B-spline으로 보간해 Pure Pursuit에 전달했습니다.</li>
+              <li>예선 추월은 타이머에 의존했고, 본선 비전 단독 차선 추종은 환경 변화에 대응하지 못했습니다. 해당 제약과 개선 방향을 회고에 기록했습니다.</li>
+            </ul>
+          </details>
+          <div class="work-links">
+            <a href="projects/xycar.html" aria-label="Xycar 카메라·LiDAR 주행 스택 주행 스택 상세">주행 스택 상세 <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/sunmaan22/Kookmin_SDV" aria-label="Xycar 카메라·LiDAR 주행 스택 GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="work-card" data-topics="edge vision">
+        <div class="work-figure vision">
+          <span>Hailo-8L</span>
+          <small>카메라 → 자세 추정 → 이벤트</small>
+        </div>
+        <div class="work-copy">
+          <p class="work-type">비전 처리 · 온디바이스 추론</p>
+          <h3>Watchful 작업자 안전 카메라</h3>
+          <p class="work-summary">Raspberry Pi 5와 Hailo-8L로 근로자 자세와 손동작을 분석하고, 낙상 알림과 작업 기록을 연결했습니다.</p>
+          <ul class="work-tags" aria-label="사용 기술">
+            <li>Hailo-8L</li>
+            <li>MediaPipe</li>
+            <li>OpenCV</li>
+            <li>GStreamer</li>
+            <li>MQTT</li>
+          </ul>
+          <details class="work-details">
+            <summary>구현 내용 및 기록</summary>
+            <ul>
+              <li>MediaPipe 제스처를 출퇴근·호출 명령으로 매핑하고, 동일 제스처에 0.8초 디바운스를 적용했습니다.</li>
+              <li>YOLO Pose 키포인트의 이동 속도와 자세를 함께 사용해 낙상을 판단하고, 스냅샷과 함께 텔레그램으로 알렸습니다.</li>
+              <li>누적 이벤트를 바탕으로 Ollama에서 보고서를 생성하는 후처리 흐름을 연결했습니다.</li>
+            </ul>
+          </details>
+          <div class="work-links">
+            <a href="https://github.com/sunmaan22/Personal_Cam_version.2.0" aria-label="Watchful 작업자 안전 카메라 GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="work-card" data-topics="vehicle rtos">
+        <div class="work-figure network">
+          <span>ADC → PWM</span>
+          <small>조도 센서 기반 조명 상태 전환</small>
+        </div>
+        <div class="work-copy">
+          <p class="work-type">차량 전장 · MCU 실습</p>
+          <h3>Auto Light ECU</h3>
+          <p class="work-summary">ATmega 조도 입력과 상태 머신을 연결해 자동 점등과 수동 ON을 제어하는 Auto Light ECU를 구현했습니다.</p>
+          <ul class="work-tags" aria-label="사용 기술">
+            <li>C</li>
+            <li>ATmega</li>
+            <li>ADC 인터럽트</li>
+            <li>PWM</li>
+            <li>FSM</li>
+          </ul>
+          <details class="work-details">
+            <summary>구현 내용 및 기록</summary>
+            <ul>
+              <li>ADC 인터럽트로 조도를 읽고 버튼 입력과 함께 AUTO·ON 모드 전이를 처리했습니다.</li>
+              <li>히스테리시스를 두어 임계값 근처의 조도 변화로 조명이 반복해서 켜지고 꺼지는 것을 줄였습니다.</li>
+            </ul>
+          </details>
+          <div class="work-links">
+            <a href="https://github.com/sunmaan22/HINT_Embedded_SW/tree/main/MCU_Programming/DAY3/PM" aria-label="Auto Light ECU 실습 코드">실습 코드 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="work-card" data-topics="rtos vision">
+        <div class="work-figure robot">
+          <span>10 ms</span>
+          <small>STM32 제어 루프</small>
+        </div>
+        <div class="work-copy">
+          <p class="work-type">로보틱스 · 임베디드 제어</p>
+          <h3>BADUK 안내 보조 로봇</h3>
+          <p class="work-summary">Raspberry Pi의 인지·경로·음성과 STM32의 구동·조향·안전정지를 rosserial로 연결했습니다.</p>
+          <ul class="work-tags" aria-label="사용 기술">
+            <li>Raspberry Pi</li>
+            <li>STM32H7</li>
+            <li>ROS1</li>
+            <li>rosserial</li>
+          </ul>
+          <details class="work-details">
+            <summary>구현 내용 및 기록</summary>
+            <ul>
+              <li>상위 인지·경로 처리와 하위 모터 제어를 분리하고, MCU에서 구동과 안전 정지 로직을 구현했습니다.</li>
+              <li>시각 인식과 보행 안내에 더해 한국어 웨이크워드로 음성 인터페이스를 연결했습니다.</li>
+            </ul>
+          </details>
+          <div class="work-links">
+            <a href="projects/guide-robot.html" aria-label="BADUK 안내 보조 로봇 로봇 상세">로봇 상세 <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/sunmaan22/Guide_Robot_for_Blind_Person" aria-label="BADUK 안내 보조 로봇 GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="work-card" data-topics="rtos">
+        <div class="work-figure rtos">
+          <span>3 Modes</span>
+          <small>HOME · AWAY · SLEEP</small>
+        </div>
+        <div class="work-copy">
+          <p class="work-type">임베디드 · IoT 구현</p>
+          <h3>ESP32 스마트홈과 수면 환경 분석</h3>
+          <p class="work-summary">ESP32 센서 노드의 값을 MQTT로 보내고, Node-RED 대시보드에서 모드별 제어와 수면 환경을 살펴보는 시스템입니다.</p>
+          <ul class="work-tags" aria-label="사용 기술">
+            <li>ESP32</li>
+            <li>MQTT</li>
+            <li>Node-RED</li>
+            <li>Telegram</li>
+          </ul>
+          <details class="work-details">
+            <summary>구현 내용 및 기록</summary>
+            <ul>
+              <li>센서별 토픽을 단일 JSON 토픽으로 통합해 데이터 형식과 대시보드 갱신 흐름을 단순화했습니다.</li>
+              <li>대시보드에서 모드를 바꾸면 ESP32의 LED·부저·센서 처리 방식이 바뀌며, 기상청 데이터와 알림을 연동했습니다.</li>
+            </ul>
+          </details>
+          <div class="work-links">
+            <a href="https://github.com/sunmaan22/ESP32_IoT" aria-label="ESP32 스마트홈과 수면 환경 분석 GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="work-card" data-topics="vision study">
+        <div class="work-figure vision">
+          <span>IoU / NMS</span>
+          <small>문서에 기록된 자동 테스트 9개</small>
+        </div>
+        <div class="work-copy">
+          <p class="work-type">비전 · 모델 구조 및 검증 실습</p>
+          <h3>PyTorch 영상 인식 실습</h3>
+          <p class="work-summary">MNIST MLP와 CNN·Residual CNN을 구현하고, 검출 후처리에 쓰이는 IoU와 단일 클래스 NMS를 실습했습니다.</p>
+          <ul class="work-tags" aria-label="사용 기술">
+            <li>PyTorch</li>
+            <li>CNN</li>
+            <li>Residual CNN</li>
+            <li>IoU</li>
+            <li>NMS</li>
+          </ul>
+          <details class="work-details">
+            <summary>구현 내용 및 기록</summary>
+            <ul>
+              <li>학습·검증·시험 데이터를 분리하고, 학습에만 증강을 적용해 검증 손실 기준으로 체크포인트를 선택했습니다.</li>
+              <li>레이어 출력 크기, 파라미터 수, 박스 연산과 체크포인트 재로딩을 확인했습니다. MNIST 축소 실행은 학습 경로 점검으로 기록했습니다.</li>
+            </ul>
+          </details>
+          <div class="work-links">
+            <a href="https://github.com/sunmaan22/HINT_Embedded_SW/tree/main/Deep_Learning_Based_Image_Recognition/lab" aria-label="PyTorch 영상 인식 실습 실습 코드">실습 코드 <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/sunmaan22/HINT_Embedded_SW/blob/main/Deep_Learning_Based_Image_Recognition/lab/VALIDATION.md" aria-label="PyTorch 영상 인식 실습 검증 기록">검증 기록 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="work-card" data-topics="study">
+        <div class="work-figure xycar">
+          <span>xv6</span>
+          <small>Lottery Scheduler · Kernel Threads</small>
+        </div>
+        <div class="work-copy">
+          <p class="work-type">시스템 · 운영체제 과제</p>
+          <h3>xv6 스케줄러와 커널 스레드</h3>
+          <p class="work-summary">xv6에서 티켓 기반 스케줄러와 UID별 2단계 추첨을 구현하고, 커널 스레드 생성과 동기화를 실습했습니다.</p>
+          <ul class="work-tags" aria-label="사용 기술">
+            <li>C</li>
+            <li>xv6</li>
+            <li>Scheduling</li>
+            <li>Spinlock</li>
+          </ul>
+          <details class="work-details">
+            <summary>구현 내용 및 기록</summary>
+            <ul>
+              <li>시스템 콜로 프로세스별 티켓과 CPU tick 통계를 조회하고, 보고서에서 설정한 티켓 비율과 실행 결과를 비교했습니다.</li>
+              <li>clone과 join으로 스레드 생명주기를 구성하고 락 적용 여부에 따른 출력 동기화를 관찰했습니다.</li>
+            </ul>
+          </details>
+          <div class="work-links">
+            <a href="https://github.com/sunmaan22/Operating-system-for-Electrical-and-Computer-Engineering" aria-label="xv6 스케줄러와 커널 스레드 GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="work-card" data-topics="vehicle study">
+        <div class="work-figure network">
+          <span>HEV PBV</span>
+          <small>차량 전력과 조리 설비 통합 구상</small>
+        </div>
+        <div class="work-copy">
+          <p class="work-type">자동차 · 차량 플랫폼 기획</p>
+          <h3>Smart Food Truck HEV</h3>
+          <p class="work-summary">배터리·엔진 발전, 조리 공간과 주문 자동화를 차량에 통합하는 HEV 기반 이동식 매장 콘셉트입니다.</p>
+          <ul class="work-tags" aria-label="사용 기술">
+            <li>HEV</li>
+            <li>PBV</li>
+            <li>전력 구성</li>
+            <li>운영 시나리오</li>
+          </ul>
+          <details class="work-details">
+            <summary>구현 내용 및 기록</summary>
+            <ul>
+              <li>배터리 60 kWh와 10 kW급 부하는 기획 가정으로 두고, 변환 손실과 주행용 예비 전력에 따른 운용 시간 변화를 검토했습니다.</li>
+              <li>차체·특장 설비, 운영 동선과 주문 시스템을 제안하고 발표자료와 시나리오 영상으로 정리했습니다.</li>
+            </ul>
+          </details>
+          <div class="work-links">
+            <a href="https://github.com/sunmaan22/HINT_Embedded_SW/tree/main/Smart_Food_Truck_HEV" aria-label="Smart Food Truck HEV 기획 자료">기획 자료 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="work-card" data-topics="vehicle study">
+        <div class="work-figure robot">
+          <span>A-SPICE</span>
+          <small>ISO 26262 · 요구사항 추적성</small>
+        </div>
+        <div class="work-copy">
+          <p class="work-type">자동차 · 기술 학습 기록</p>
+          <h3>차량 SW 개발 프로세스와 기능안전</h3>
+          <p class="work-summary">차량 소프트웨어 개발 프로세스와 기능안전 교육 내용을 정리하고, 요구사항부터 검증까지의 관계를 도식화했습니다.</p>
+          <ul class="work-tags" aria-label="사용 기술">
+            <li>Automotive SPICE</li>
+            <li>ISO 26262</li>
+            <li>HARA</li>
+            <li>ASIL</li>
+          </ul>
+          <details class="work-details">
+            <summary>구현 내용 및 기록</summary>
+            <ul>
+              <li>V-모델 단계의 요구사항·설계·구현·검증 산출물과 추적성을 정리했습니다.</li>
+              <li>HARA, ASIL, 안전 목표와 안전 요구사항이 연결되는 과정을 학습 노트와 도식으로 정리했습니다.</li>
+            </ul>
+          </details>
+          <div class="work-links">
+            <a href="https://github.com/sunmaan22/HINT_Embedded_SW/tree/main/Mobility_Software_Process_and_Safety" aria-label="차량 SW 개발 프로세스와 기능안전 학습 노트">학습 노트 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
   <section class="showcase-wrap showcase-stack" id="stack" aria-labelledby="stack-title">
     <div class="showcase-heading"><h2 id="stack-title">기술 스택</h2></div>
     <dl>
-      <div><dt>인지</dt><dd>OpenCV · YOLO · LiDAR·카메라 캘리브레이션</dd></div>
+      <div><dt>차량 제어·기능안전</dt><dd>MORAI · Pure Pursuit · PID · 차량 SW 요구사항 추적</dd></div>
+      <div><dt>MCU·RTOS</dt><dd>STM32 · ATmega128 · ESP32 · FreeRTOS · PWM · ADC</dd></div>
+      <div><dt>차량 통신·미들웨어</dt><dd>CAN · LIN · DBC · ROS1/ROS2 · MQTT</dd></div>
+      <div><dt>비전·센서 융합</dt><dd>OpenCV · YOLO · ByteTrack · LiDAR–카메라 캘리브레이션</dd></div>
+      <div><dt>모델 최적화·엣지 배포</dt><dd>PyTorch · ONNX · DX-COM · INT8 캘리브레이션 · DEEPX · Hailo-8L</dd></div>
       <div><dt>판단·경로 계획</dt><dd>FSM · Lattice Planner · 전역·지역 경로 생성</dd></div>
-      <div><dt>제어·임베디드</dt><dd>Pure Pursuit · PID · STM32 · Raspberry Pi</dd></div>
-      <div><dt>통신·엣지 AI</dt><dd>ROS · ROS2 · MQTT · ONNX Runtime · DEEPX</dd></div>
     </dl>
   </section>
 </main>
